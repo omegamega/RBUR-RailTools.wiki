@@ -1,0 +1,62 @@
+# RBUR-RailToolsとは
+RBUR-RailTools は VRChatワールド内で鉄道をシミュレートするRBURのための、ワールド作成補助ツール群です。RBURこと[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)はfrou01さん開発です。
+
+# 動く環境
+
+* Unity2022.3.22f1
+* VCC/ALCOM経由でインストール
+  * VRChat World SDK 3.8.2
+* unitypackageの形でインストール
+  * RigidBodyUdonRailway b3.4
+* PackageManager経由でインストール
+  * FBX Exporter
+
+# インストール
+
+unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納されます
+
+# 各ツール使い方
+
+すべてのツールはUnityメニューからアクセスします。Tools -> OmegaExpDesign - RBUR RailTools以下にあります。
+
+大前提として、RBURはUnityのCinemachineを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リストを形成することで線路を形成します
+
+## RailChecker
+
+レールの正常性チェックツールです。
+
+レールのprev,nextが正しく接続されているか、接続した上でCinemachinePath終端は密着しているか、などを検証し、接続状態が怪しいレールを列挙します
+
+## RailSnapTool
+
+このツールの中でもっとも多機能な、レール敷設のツールです。GameObject Snap、Waypoint Snap,Waypoint Adjust、Visualize、は各機能のチェックボックスをオンにすることで機能が有効になります。
+
+### GameObject Snap
+
+ゲームオブジェクト単位でレールをドラックした時に、近くになるレールにスナップ(吸着)させる機能です。単一選択だけでなく、同一階層上での選択、レールを子に持つオブジェクトの選択などで一括移動も出来ます
+Auto Connect&Disconnectがオンの場合は、移動開始時とスナップ後にレールのprev,nextを自動的に設定しなおすことで、レールを接続状態まで持っていきます
+
+### Waypoint Snap
+
+CinemachineのWaypoint編集時に、近くのレールにスナップ(吸着)させる機能です。GameObject Snap同様にAuto Connect&Disconnectがあります。
+Waypoint Snapをオンにしていると、接続済みレールの編集時に相手レールに引っ張られてWaypointが動かせなません。適時オフにするなどしてください
+
+### Waypoint Adjust
+
+CinemachineのWaypoint編集時に、Waypointを調整する機能群です。それぞれボタンを押すとWaypointを修正します
+
+### Visualize
+
+常時有効なレール可視化機能です。選択レールのハイライト、オブジェクト名、長さ、勾配(‰表記)、グローバルの高さ表示があります
+
+### Rail Info
+
+レールまたはレールを持つオブジェクト選択時に、レール情報を表示します。現時点ではレール本数と累計長さがあります
+
+## TrainFollower
+
+Play時ClientSimモードで列車を走らせる時用の、シンプルな列車追跡機能です。追跡を開始すると、列車TrainをSceneビューで常に視界中央に捉え続けます
+
+## TrainRerailer
+
+レールに列車を乗せるツールです。
