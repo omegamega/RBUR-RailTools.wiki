@@ -1,5 +1,5 @@
 # RBUR-RailToolsとは
-RBUR-RailTools は VRChatワールド内で鉄道をシミュレートするRBURのための、ワールド作成補助ツール群です。RBURこと[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)はfrou01さん開発です。
+RBUR-RailTools は VRCで鉄道シミュレートをするRBURこと[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)のための、VRCワールド作成補助ツール/UnityEditor拡張群です。[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)はfrou01さん開発です。
 
 # 動く環境
 
