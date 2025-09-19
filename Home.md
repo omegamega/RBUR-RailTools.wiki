@@ -38,13 +38,13 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 
 ### GameObject Snap
 
-ゲームオブジェクト単位でレールをドラックした時に、近くになるレールにスナップ(吸着)させる機能です。単一選択だけでなく、同一階層上での選択、レールを子に持つオブジェクトの選択などで一括移動も出来ます
+本ツールのメイン機能、鉄道模型のようにレールをポトペタで配置&接続を可能にする機能です。ゲームオブジェクト単位でレールをドラックした時に、近くにいるレール終端(CinemachinePath終端)にスナップ(吸着)させます。単一選択だけでなく、同一階層上での選択、レールを子に持つオブジェクトの選択などで一括移動も出来ます
 Auto Connect&Disconnectがオンの場合は、移動開始時とスナップ後にレールのprev,nextを自動的に設定しなおすことで、レールを接続状態まで持っていきます
 
 ### Waypoint Snap
 
-CinemachineのWaypoint編集時に、近くのレールにスナップ(吸着)させる機能です。GameObject Snap同様にAuto Connect&Disconnectがあります。
-Waypoint Snapをオンにしていると、接続済みレールの編集時に相手レールに引っ張られてWaypointが動かせなくなります。適時オフにするなどしてください。このあたりの振る舞いは要検討だとは思っています
+CinemachineのWaypoint編集時に、近くのレール終端にスナップ(吸着)させる機能です。GameObject Snap同様にAuto Connect&Disconnectがあります。
+Waypoint Snapをオンにしていると、接続済みレールを編集する時に相手レールに引っ張られてWaypointが動かせなくなります。適時オフにするなどしてください。このあたりの振る舞いは要検討だとは思っていますが、悩みどころです
 
 ### Waypoint Adjust
 
@@ -60,7 +60,7 @@ CinemachineのWaypoint編集時に、Waypointを調整する機能群です。�
 
 ## TrainFollower
 
-Play時ClientSimモードで列車を走らせる時用の、シンプルな列車追跡機能です。追跡を開始すると、列車TrainをSceneビューで常に視界中央に捉え続けます
+Play時ClientSimモードで列車を走らせる時用の、シンプルな列車追跡機能です。追跡を開始すると、列車TrainをSceneビューで常に視界中央に捉え続けます。Auto Followがオンの場合は、走行中の列車を探し、targetを自動選択します
 
 ## TrainRerailer
 
