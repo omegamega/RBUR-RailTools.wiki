@@ -23,7 +23,12 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 
 すべてのツールはUnityメニューからアクセスします。Tools -> OmegaExpDesign - RBUR RailTools以下にあります。
 
-大前提として、RBURはUnityのCinemachineを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リストを形成することで線路を形成します
+大前提として、RBURはUnityのCinemachineを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。RailToolsは、
+
+* SnapToolによって(Cinemachineと)Rail_Script付きオブジェクトの移動、移動後のRail_Scriptのprev,next設定、CinemachineのWaypoint編集を強力にアシストすることで編集を容易にする
+* 編集後の線路を、Rail_Scriptの双方向リストが正常に構成されているか、RailCheckerによって確認する
+
+という2ステップで使うよう設計しています
 
 ## RailChecker
 
@@ -31,11 +36,13 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 
 レールのprev,nextが正しく接続されているか、接続した上でCinemachinePath終端は密着しているか、などを検証し、接続状態が怪しいレールを列挙します。
 
+基本的には線路を構成して、「さてテスト列車を走らせるぞ」という段階まで来たら実行しましょう。テスト対象レールが指定できますが、基本的には空のままで良いです。シーン中の全てのレールを検証します。既存の制作済みレイアウトでも効果を発揮するツールだと思います
+
 まだまだ「レールとしては不適切だが、ツールで検知できない」漏れがあるとは思いますので、漏れパターンが見つかりましたらお知らせください。特にポイントまわりはまだざっくり判定になっています
 
 ## RailSnapTool
 
-このツールの中でもっとも多機能な、レール敷設支援ツールです。GameObject Snap、Waypoint Snap,Waypoint Adjust、Visualize、は各機能のチェックボックスをオンにすることで機能が有効になります。
+このツールの中でもっとも多機能な、レール敷設支援ツールです。GameObject Snap、Waypoint Snap,Waypoint Adjust、Visualize、は各機能のチェックボックスをオンにすることで機能が有効になります。レール編集中はこのアシストが強力に働くはずです
 
 ### GameObject Snap
 
@@ -53,13 +60,21 @@ Waypoint Snapをオンにしていると、接続済みレールのWaypointを�
 
 CinemachineのWaypoint編集時に、Waypointを調整する機能群です。それぞれボタンを押すとWaypointを修正します
 
+* 選択中の、prev/next側Tangentを接続先に合わせる
+* * CinemachinePath(Smoothではない)の時、接続先レールにTangentをあわせて接続を滑らかにします。Tangent長さは維持されますが、角度が変わるため、線形は変わる可能性があります
+* 選択中の、全WaypointのTangentのYを整え、スロープにする(単純)
+* * 上り/下り坂生成を簡略化するツールです。各Waypointの高さYをいい感じにし、押すことで坂がなだらかになります。TangentのYだけ編集するため、上から見た線形(XZ平面)はだいたい維持されるはずです。カーブやループ線でも均一なスロープが形成できます。
+
+
 ### Visualize
 
-常時有効なレール可視化機能です。選択レールのハイライト、オブジェクト名、長さ、勾配(‰表記)、高さ表示(グローバル座標基準)があります
+常時有効なレール可視化機能です。選択レールのハイライト、オブジェクト名、長さ、勾配(‰表記)、終端の高さ表示(グローバル座標基準)があります
+
+勾配表記は簡易です。途中がうねっていても平均勾配として算出しています(Waypointの両端の高さと長さのみから算出する単純仕様です)
 
 ### Rail Info
 
-レールまたはレールを持つオブジェクト選択時に、レール情報を表示します。現時点ではレール本数と累計長さがあります
+レールまたはレールを持つオブジェクト(配下にレールを持つ場合含む)選択時に、レール情報を表示します。現時点ではレール本数と累計長さがあります
 
 ## TrainFollower
 
