@@ -21,14 +21,20 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 
 # 各ツール使い方
 
-すべてのツールはUnityメニューからアクセスします。Tools -> OmegaExpDesign - RBUR RailTools以下にあります。
+すべてのツールはUnityメニューからアクセスします。**Tools -> OmegaExpDesign - RBUR RailTools**以下にあります。
 
-大前提として、RBURはUnityのCinemachineを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。RailToolsは、
+大前提として、RBURはUnityのCinemachineを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。CinemachinePathはベジエ曲線によって、曲線を描写します。詳しくはUnityの[CinemachineDollyマニュアル](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachineDolly.html)を参照してください。
 
-* SnapToolによって(Cinemachineと)Rail_Script付きオブジェクトの移動、移動後のRail_Scriptのprev,next設定、CinemachineのWaypoint編集を強力にアシストすることで編集を容易にする
+CinemachinePathには、CinemachineSmoothPathとCinemachinePathの2つの選択肢があり、基本的にはどちらにも対応していますが、個人的にはRBURでは細かなTangent設定のできる[CinemachinePath](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachinePath.html)の利用を推奨しています。このツールでもWaypoint Adjustなどの一部ツールでTangent操作があり、SmoothPathの場合はそれらの機能を利用できません
+
+RailToolsは、
+
+* SnapToolによって(Cinemachineと)Rail_Script付きオブジェクトの移動、移動後のRail_Scriptのprev,next設定(=レールの接続作業)を半自動化
 * 編集後の線路を、Rail_Scriptの双方向リストが正常に構成されているか、RailCheckerによって確認する
 
-という2ステップで使うよう設計しています
+という2ステップで使うよう設計しています。
+
+加えて、その他補助作業を行うツールという思想で設計をしています
 
 ## RailChecker
 
@@ -36,13 +42,14 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 
 レールのprev,nextが正しく接続されているか、接続した上でCinemachinePath終端は密着しているか、などを検証し、接続状態が怪しいレールを列挙します。
 
-基本的には線路を構成して、「さてテスト列車を走らせるぞ」という段階まで来たら実行しましょう。テスト対象レールが指定できますが、基本的には空のままで良いです。シーン中の全てのレールを検証します。既存の制作済みレイアウトでも効果を発揮するツールだと思います
+基本的には線路を構成して、「さてテスト列車を走らせるぞ」という段階まで来たら実行しましょう。テスト対象レールが指定できますが、基本的には空のままで良いです。シーン中の全てのレールを検証します。既存の制作済みレイアウトでも効果を発揮するツールでしょう
 
 まだまだ「レールとしては不適切だが、ツールで検知できない」漏れがあるとは思いますので、漏れパターンが見つかりましたらお知らせください。特にポイントまわりはまだざっくり判定になっています
 
 ## RailSnapTool
 
-このツールの中でもっとも多機能な、レール敷設支援ツールです。GameObject Snap、Waypoint Snap,Waypoint Adjust、Visualize、は各機能のチェックボックスをオンにすることで機能が有効になります。レール編集中はこのアシストが強力に働くはずです
+このツールの中でもっとも多機能な、レール敷設支援ツールです。GameObject Snap、Waypoint Snap,Waypoint Adjust、Visualize、は各機能のチェックボックスをオンにすることで機能がアクティブになります。レール編集中はこのアシストが強力に働くはずです
+機能がアクティブの場合、全ての状況で処理が走るため、大規模プロジェクトでは処理が重いかもしれません。その場合はお知らせください。また既存大規模プロジェクトへの導入は慎重に行ってください
 
 ### GameObject Snap
 
@@ -50,11 +57,11 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 
 単一選択だけでなく、同一階層上での選択、レールを子に持つオブジェクトの選択などで一括移動も出来ます。例えば、ポイントレール周辺を纏めたprefabなど、複数のレールを纏めたゲームオブジェクトを一括して移動&移動先レールへ接続ができます。
 
-Auto Connect&Disconnectがオンの場合は、移動開始時とスナップ後にレールのprev,nextを自動的に設定しなおすことで、レールを走行可能な接続状態まで持っていきます
+Auto Connect&Disconnectがオンの場合は、移動開始時とスナップ後にレールのprev,nextを自動的に設定し、レールを接続します。
 
 ### Waypoint Snap
 
-CinemachineのWaypoint編集時に、近くのレール終端にスナップ(吸着)させる機能です。GameObject Snap同様にAuto Connect&Disconnectがあります。
+CinemachineのWaypoint編集時に、近くのレール終端にスナップ(吸着)させる機能です。GameObject Snap同様にAuto Connect&Disconnectがあり、自動的にレールを接続します。
 
 Waypoint Snapをオンにしていると、接続済みレールのWaypointを編集する時に相手レールに引っ張られてWaypointが動かせなくなります。適時オフにするなどしてください。このあたりの振る舞いは要検討だとは思っていますが、悩みどころです
 
