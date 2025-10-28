@@ -2,7 +2,8 @@
 
 # GameObject Snap
 
-<img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/description_snaptool.gif">
+<a href="https://www.youtube.com/watch?v=6bLsrOx7DAw" target="_blank">
+<img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/description_snaptool.gif"></a>
 
 本ツールのメイン機能、鉄道模型のようにレールをポトペタで配置&接続を可能にする機能です。ゲームオブジェクト単位でレールをドラックした時に、近くにいるレール終端(CinemachinePath終端)にスナップ(吸着)させます。
 
