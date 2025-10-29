@@ -87,13 +87,13 @@ UnityEditor上でのデバック操作用ツールです。動いているTrain�
 # 想定しているワークフロー
 
 1. レール(Rail_Script)prefabを作る
-1. レールをSceneに平面上に並べ、接続する
-1. テスト車両の配置と試運転
-1. レールのWaypoint.Yを編集するなどして、高低差を付ける
+1. レールをSceneに平面上に並べ、接続する(RailStapToolを活用)
 1. RailCheckerでレール検証
+1. テスト車両の配置と試運転
+1. レールのWaypoint.Yを編集する、RailSnapToolのスロープ機能など使って、高低差を付ける
 1. 走行試験
-1. RailModelTilerでレールのモデルを生成する
-1. RailModelLocatorで架線柱などレール付随物を生成する
+1. RBURのRailModelTiler/Batcherでレールのモデルを生成する
+1. RBURのRailModelLocatorで架線柱や橋脚などレール付随物を生成する
 
 TODO
 
