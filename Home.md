@@ -1,7 +1,7 @@
 # RBUR-RailTools
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/screenshot00.png" width="50%">
 
-RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)(以下RBUR)のための、VRCワールド作成補助ツール/UnityEditor拡張群です。[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)はfrou01さん開発です。
+RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)(以下RBUR)のための、VRCワールド作成補助ツール/UnityEditor拡張群です。RigidBodyUdonRailwayはfrou01さん開発です。
 
 現在機能的にはアルファ～ベータぐらいの状態です。試す場合は既存プロジェクトを避け、新規プロジェクトで試すことをおすすめします。ドキュメントは順次書き足す予定です
 
