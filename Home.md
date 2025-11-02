@@ -5,7 +5,7 @@ RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway]
 
 現在機能的にはアルファ～ベータぐらいの状態です。試す場合は既存プロジェクトを避け、新規プロジェクトで試すことをおすすめします。ドキュメントは順次書き足す予定です
 
-# 動く環境
+# 動作確認環境
 
 * Unity2022.3.22f1
 * VCC/ALCOM経由でインストール
@@ -24,7 +24,7 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 すべてのツールはUnityメニューからアクセスします。**Tools -> OmegaExpDesign - RBUR RailTools**以下にあります。
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/screenshot_unitymenu.png" width="50%">
 
-大前提として、RBURはUnityのCinemachineを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。CinemachinePathはベジエ曲線によって、曲線を描写します。詳しくはUnityの[CinemachineDollyマニュアル](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachineDolly.html)を参照してください。
+このツールは大前提として、RBURをある程度理解している人向けです。RBURはUnityのCinemachineを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。CinemachinePathはベジエ曲線によって、曲線を描写します。詳しくはUnityの[CinemachineDollyマニュアル](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachineDolly.html)を参照してください。
 
 CinemachinePathには、CinemachineSmoothPathとCinemachinePathの2つの選択肢があり、基本的にはどちらにも対応していますが、個人的にはRBURでは細かなTangent設定のできる[CinemachinePath](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachinePath.html)の利用を推奨しています。このツールでもWaypoint Adjustなどの一部ツールでTangent操作があり、SmoothPathの場合はそれらの機能を利用できません
 
@@ -35,7 +35,9 @@ RailToolsは、
 
 という2ステップで使うよう設計しています。
 
-加えて、その他補助作業を行うツールという思想で設計をしています
+加えて、その他補助作業を行うツールという思想で設計をしています。以下のものがあります
+
+* 直線/曲線といった基本形CinemachinePath付きRail_Scriptを生成する、SimpleRailGenerator
 
 ## RailChecker
 
@@ -80,9 +82,12 @@ UnityEditor上でのデバック操作用ツールです。動いているTrain�
 * StraightRail
   * 直線レールを生成します。Lengthは長さです
   * チャタリング対策に、終点始点近くに追加のWaypointを生成します
+  * Waypoint数は3または4で固定です
 * CurveRail
   * カーブレールを生成します。半径Radiusで角度Angle分。
-  * チャタリング対策に、Splitはそれなりの数値にしておくのをおすすめします
+  * SplitはAngle=360の時の分割数
+    * チャタリング対策に、Splitはそれなりに多めの数値にしておくのをおすすめします。デフォルト24
+　* Waypointの始点終点以外、Cant(Easy)の値をWaypointのRollに設定し、カントを簡易的に表現します。(緩和曲線なしのカント)
 
 # 想定しているワークフロー
 
@@ -108,4 +113,4 @@ TODO
 # ライセンス
 
 Omegamega
-MIT
+MIT License
