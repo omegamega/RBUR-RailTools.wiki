@@ -23,17 +23,20 @@ Waypoint Snapをオンにしていると、接続済みレールのWaypointを�
 
 # Waypoint Adjust
 
-CinemachineのWaypoint編集時に、Waypointを調整する機能群です。それぞれボタンを押すとWaypointを修正します
+CinemachineのWaypointを一括調整/編集する機能群です
 
 ## Endpoint Tangent
 
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/waypoint_tangent.gif">
 
+終端のWaypoint Tagentを揃え、接続点をスムーズにする機能です
+
 * 選択中の、prev/next側Tangentを接続先に合わせる
-  * CinemachinePath(Smoothではない)の時、接続先レールにTangentをあわせて接続を滑らかにします。Tangent長さは維持されますが、角度が変わるため、線形は変わる可能性があります
+  * CinemachinePath(Smoothではない)の時、接続先レールにTangentをあわせて接続を滑らかにします。Tangent長さは維持されます
 
 ## Slope
 
+勾配区間を作るツール群です
 
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/waypoint_slope1.gif">
 
@@ -52,15 +55,19 @@ CinemachineのWaypoint編集時に、Waypointを調整する機能群です。�
 
 ## Cant
 
+カント(カーブ区間において、内側にレールを傾ける)を設定します。Waypoint.Roll値を、線形に合わせて一括編集します
 
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/waypoint_cant.gif">
 
-* カント(カーブ区間において、内側にレールを傾ける)を設定します
-  * カントを設定する(簡易)。Waypointの中間点全てで、Waypoint.Roll値を設定します
-  * Cant Angle　Roll値です。リアルな在来線では5°ぐらいが最大と思われますが、VR酔いとの兼ね合いもあるでしょう。2°ぐらいが個人的おすすめです
+* カントを設定する(簡易)。Waypointの中間点全てで、Waypoint.Roll値を設定します
+  * Cant Angle　Roll値です。リアルな在来線では規格上5°ぐらいが最大と思われますが、VR酔いとの兼ね合いもあるでしょう。1～2°ぐらいが個人的おすすめです
   * Cant Threthold　Waypointでカーブと判定する角度です。前後のWaypointを見て、この度数以下であれば直線とみなし、カントを設定しません。
   * Roll設定はCinemachinePathの都合上、Waypoint上でしか設定できません。途中にWaypointのない/少ないS字カーブなどではうまく設定できないことがありますが、その場合は途中のWaypointを増やして分割してください
-  * Waypoint始点終点はRoll 0になります
+  * 簡易実装のためWaypoint始点終点は常にRoll 0になります
+
+## Miscs
+
+雑多な機能群です。
 
 # Visualize
 
