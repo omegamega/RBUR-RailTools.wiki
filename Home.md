@@ -15,18 +15,13 @@ RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway]
 * PackageManager経由でインストール
   * FBX Exporter
 
-# インストール
+# 設計思想
 
-unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納されます
+大前提として、**このツールはRBURをある程度理解している方向けです。** ツールを導入して利用する前に、RBURのサンプルシーン(VRCワールド)をUnityで開き、レールの敷設とレール同士の接続、車両で敷設した新規レール上を走行する…まであればグッド、理想を言えば分岐器(ポイント)ぐらいまでの経験を熟してあるとベストです。
 
-# 各ツール使い方
+RBURはUnityのCinemachinePathコンポーネントを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。CinemachinePathはいくつかのWaypointで構成されるベジエ曲線として機能します。CinemachinePathについて詳しくはUnityの[CinemachineDollyマニュアル](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachineDolly.html)あたりを参照するとよいはずです、たぶん。
 
-すべてのツールはUnityメニューからアクセスします。**Tools -> OmegaExpDesign - RBUR RailTools**以下にあります。
-<img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/screenshot_unitymenu.png" width="50%">
-
-このツールは大前提として、RBURをある程度理解している人向けです。RBURはUnityのCinemachineを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。CinemachinePathはベジエ曲線によって、曲線を描写します。詳しくはUnityの[CinemachineDollyマニュアル](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachineDolly.html)を参照してください。
-
-CinemachinePathには、CinemachineSmoothPathとCinemachinePathの2つの選択肢があり、基本的にはどちらにも対応していますが、個人的にはRBURでは細かなTangent設定のできる[CinemachinePath](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachinePath.html)の利用を推奨しています。このツールでもWaypoint Adjustなどの一部ツールでTangent操作があり、SmoothPathの場合はそれらの機能を利用できません
+CinemachinePathには、CinemachineSmoothPathとCinemachinePathの2つの選択肢があり、基本的にはどちらにも対応していますが、個人的には細かなTangent設定のできる[CinemachinePath](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachinePath.html)の利用を推奨しています。このツールでもWaypoint Adjustなどの一部ツールでTangent操作があり、SmoothPathを使用している場合はそれらの機能を利用できません。
 
 RailToolsは、
 
@@ -38,6 +33,15 @@ RailToolsは、
 加えて、その他補助作業を行うツールという思想で設計をしています。以下のものがあります
 
 * 直線/曲線といった基本形CinemachinePath付きRail_Scriptを生成する、SimpleRailGenerator
+
+# インストール
+
+unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納されます
+
+# 各ツール使い方
+
+すべてのツールはUnityメニューからアクセスします。**Tools -> OmegaExpDesign - RBUR RailTools**以下にあります。
+<img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/screenshot_unitymenu.png" width="50%">
 
 ## RailChecker
 
