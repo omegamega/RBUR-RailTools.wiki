@@ -42,8 +42,8 @@ CinemachineのWaypointを一括調整/編集する機能群です
 
 * 全WaypointのTangent.Yを整え、滑らかな坂にする。スムース化(単純)
   * 登り/下り坂生成をアシストするツールです。各Waypointの高さYをいい感じすることで、坂がなだらかになります。上から見た線形(XZ平面)をだいたい維持したまま、滑らかなスロープにします。
-  * 上から見た線形を編集し、各Waypoint.Y座標を編集した後、このボタンを押す、というワークフローを想定しています。途中でアップダウンを含むようなセクションや向けです
-  * 下のボタン「始点と終点のY座標に基づいて、中間Waypoint.Yを編集して、均一なスロープにする(単純)」との違いは、「こちらはWaypoint.Y座標を維持する、Tangentのみを操作する点」です
+  * 上から見た線形を編集し、各Waypoint.Y座標を編集した後、このボタンを押す、というワークフローを想定しています。
+  * 下のボタン「始点と終点のY座標に基づいて、中間Waypoint.Yを編集して、均一なスロープにする(単純)」との違いは、「こちらはWaypoint.Y座標を維持する、Tangentのみを書き換える点」です
 
 
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/waypoint_slope2.gif">
@@ -60,9 +60,9 @@ CinemachineのWaypointを一括調整/編集する機能群です
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/waypoint_cant.gif">
 
 * カントを設定する(簡易)。Waypointの中間点全てで、Waypoint.Roll値を設定します
-  * Cant Angle　Roll値です。リアルな在来線では規格上5°ぐらいが最大と思われますが、VR酔いとの兼ね合いもあるでしょう。1～2°ぐらいが個人的おすすめです
-  * Cant Threthold　Waypointでカーブと判定する角度です。前後のWaypointを見て、この度数以下であれば直線とみなし、カントを設定しません。
-  * Roll設定はCinemachinePathの都合上、Waypoint上でしか設定できません。途中にWaypointのない/少ないS字カーブなどではうまく設定できないことがありますが、その場合は途中のWaypointを増やして分割してください
+  * Cant Angle　Roll値です。レール左右の高さで設定する実際の鉄道と異なり、度で指定します。現実の在来線では左右の差60mm～100mm程度=Roll値では3～5°ぐらいですが、VRで見ると遠心力がないせいかかなり傾きを感じ、VR酔いも心配になります。個人的には1～2°ぐらいがおすすめです
+  * Cant Threthold　Waypointでカーブと判定する角度です。前後のWaypointを見て、この度数以下であれば直線とみなし、カントなし/Rollを0にします。
+  * Roll設定はCinemachinePathの都合上、Waypoint上でしか設定できません。途中にWaypointのないS字カーブなどではうまく設定できないことがありますが、その場合は途中のWaypointを増やして分割してください
   * 簡易実装のためWaypoint始点終点は常にRoll 0になります
 
 ## Miscs
