@@ -43,7 +43,7 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 すべてのツールはUnityメニューからアクセスします。**Tools -> OmegaExpDesign - RBUR RailTools**以下にあります。
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/screenshot_unitymenu.png" width="50%">
 
-## RailChecker
+## [RailChecker](https://github.com/omegamega/RBUR-RailTools/wiki/RailChecker)
 
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/screenshot_railchecker.png" width="50%">
 
