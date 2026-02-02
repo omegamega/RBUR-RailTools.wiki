@@ -63,21 +63,16 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/description_snaptool.gif">
 
 
-機能がアクティブの場合、全ての状況で処理が走るため、大規模プロジェクトでは処理が重いかもしれません。その場合はお知らせください。また既存大規模プロジェクトへの導入は慎重に行ってください
+機能がアクティブの場合、全ての状況で処理が走るため、大規模プロジェクトでは処理が重いかもしれません。その場合はお知らせください。また既存大規模プロジェクトへの導入は慎重に行ってください(パフォーマンス上の問題が出たなどの情報があればお知らせください)
 
-## TrainFollower
+## TrainFollower(未提供)
 
 Play時ClientSimモードで列車を走らせる時用の、シンプルな列車追跡機能です。追跡を開始すると、列車TrainをSceneビューで常に視界中央に捉え続けます。Auto Followがオンの場合は、走行中の列車を探し、targetを自動選択します
 
-## TrainRerailer
+## TrainRerailer(未提供)
 
 レールに列車を乗せるツールです。Train.BogieRail_F/Rを編集し、Trainを移動させます。
 かなりざっくりとした実装になっています。長い単一の直線レール上に列車を置いてください。カーブや短いレールでの操作は考慮されていません
-
-## TrailFollower
-
-UnityEditor上でのデバック操作用ツールです。動いているTrainをSceneViewで追跡し続けるようにします。
-また、該当Trainの各種デバッグ情報を表示します。
 
 ## [SimpleRailGenerator](https://github.com/omegamega/RBUR-RailTools/wiki/SimpleRailGenerator)
 
@@ -85,7 +80,7 @@ UnityEditor上でのデバック操作用ツールです。動いているTrain�
 
 # 想定しているワークフロー
 
-1. レール(Rail_Script)prefabを作る
+1. レール(Rail_Script)prefabを作る(よく使うポイントについてはprefabを用意しています[booth](https://omega.booth.pm/items/7594003)) 
 1. レールをSceneに平面上に並べ、接続する(RailStapToolを活用)
 1. RailCheckerでレール検証
 1. テスト車両の配置と試運転
@@ -102,7 +97,7 @@ TODO
 
 # 他ご意見バグ等あればお知らせください
 
-TODO
+[@Omegamega](https://x.com/Omegamega) , [booth](https://omega.booth.pm/) 等からお知らせください
 
 # ライセンス
 
