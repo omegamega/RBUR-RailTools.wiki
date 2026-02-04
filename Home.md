@@ -15,9 +15,15 @@ RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway]
 * PackageManager経由でインストール
   * FBX Exporter
 
-# 設計思想
+# コンセプト
 
-大前提として、**このツールはRBURをある程度理解している方向けです。** ツールを導入して利用する前に、RBURのサンプルシーン(VRCワールド)をUnityで開き、レールの敷設とレール同士の接続、車両で敷設した新規レール上を走行する…まであればグッド、理想を言えば分岐器(ポイント)ぐらいまでの経験を熟してあるとベストです。
+## 大前提
+
+**このツールはRBURをある程度理解している方向けです。**
+
+RailToolsを導入する前に、素のRBURを触ってください。Rail_Scriptの基礎を学びましょう。RBURのサンプルシーン(VRCワールド)をUnityで開き、レール(Rail_Script)の敷設とレール同士の接続、敷設した新規レール上をテスト車両なりで走行する…まであればグッド、理想を言えば分岐器(ポイント)の設置ぐらいまでの経験を熟してあるとベストです。
+
+## RailToolsのコンセプト
 
 RBURはUnityのCinemachinePathコンポーネントを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。CinemachinePathはいくつかのWaypointで構成されるベジエ曲線として機能します。CinemachinePathについて詳しくはUnityの[CinemachineDollyマニュアル](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachineDolly.html)あたりを参照するとよいはずです、たぶん。
 
@@ -26,17 +32,17 @@ CinemachinePathには、CinemachineSmoothPathとCinemachinePathの2つの選択�
 RailToolsは、
 
 * SnapToolによって(Cinemachineと)Rail_Script付きオブジェクトの移動、移動後のRail_Scriptのprev,next設定(=レールの接続作業)を半自動化
-* 編集後の線路を、Rail_Scriptの双方向リストが正常に構成されているか、RailCheckerによって確認する
+* RailCheckerによって、編集後の線路Rail_Scriptの双方向リストが正常に構成されているか検証する
 
-という2ステップで使うよう設計しています。
+という2ステップで使う想定をしています。これによりRail_Script/CinemachinePath編集の作業効率を上げ、編集ミスを減らすのが狙いです。
 
-加えて、その他補助作業を行うツールという思想で設計をしています。以下のものがあります
+加えて、その他、単発の作業を行うユーティリティツールを用意しています。以下のものがあります
 
 * 直線/曲線といった基本形CinemachinePath付きRail_Scriptを生成する、SimpleRailGenerator
 
 # インストール
 
-unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納されます
+unitypackageでインストール。Assets/OmegaExpDesign/RBUR RailTools以下に格納されます
 
 # 各ツール使い方
 
@@ -51,13 +57,13 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 
 レールのprev,nextが正しく接続されているか、接続した上でCinemachinePath終端は密着しているか、などを検証し、接続状態が怪しいレールを列挙します。
 
-基本的には線路を構成して、「さてテスト列車を走らせるぞ」という段階まで来たら実行しましょう。テスト対象レールが指定できますが、基本的には空のままで良いです。シーン中の全てのレールを検証します。既存の制作済みレイアウトでも効果を発揮するツールでしょう
+基本的には線路を構成して、「さてテスト列車を走らせるぞ」という段階まで来たら実行しましょう。シーン中の全てのレールを検証します。既存の制作済みレイアウトでも効果を発揮するツールでしょう
 
-まだまだ「レールとしては不適切だが、ツールで検知できない」漏れがあるとは思いますので、漏れパターンが見つかりましたらお知らせください。特にポイントまわりはまだざっくり判定になっています
+まだまだ「レールとしては不適切だが、ツールで検知できない」事例漏れがあるとは思いますので、漏れパターンが見つかりましたらお知らせください。特にポイントまわりはまだざっくり判定になっています
 
 ## [RailSnapTool](https://github.com/omegamega/RBUR-RailTools/wiki/RailSnapTool)
 
-このツールの中でもっとも多機能な、レール敷設支援ツールです。GameObject Snap、Waypoint Snap,Waypoint Adjust、Visualize、は各機能のチェックボックスをオンにすることで機能がアクティブになります。レール編集中はこのアシストが強力に働くはずです
+このツールの中でもっとも多機能かつ主力の、レール敷設支援ツールです。GameObject Snap、Waypoint Snap,Waypoint Adjust、Visualize、は各機能のチェックボックスをオンにすることで機能がアクティブになります。レール編集中はこのアシストが強力に働くはずです。
 
 
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/description_snaptool.gif">
@@ -65,31 +71,30 @@ unitypackageでインストール。OmegaExpDesign/RBUR RailTools以下に格納
 
 機能がアクティブの場合、全ての状況で処理が走るため、大規模プロジェクトでは処理が重いかもしれません。その場合はお知らせください。また既存大規模プロジェクトへの導入は慎重に行ってください(パフォーマンス上の問題が出たなどの情報があればお知らせください)
 
-## TrainFollower(未提供)
-
-Play時ClientSimモードで列車を走らせる時用の、シンプルな列車追跡機能です。追跡を開始すると、列車TrainをSceneビューで常に視界中央に捉え続けます。Auto Followがオンの場合は、走行中の列車を探し、targetを自動選択します
-
-## TrainRerailer(未提供)
-
-レールに列車を乗せるツールです。Train.BogieRail_F/Rを編集し、Trainを移動させます。
-かなりざっくりとした実装になっています。長い単一の直線レール上に列車を置いてください。カーブや短いレールでの操作は考慮されていません
-
 ## [SimpleRailGenerator](https://github.com/omegamega/RBUR-RailTools/wiki/SimpleRailGenerator)
 
 簡易のレール生成ツールです。よく使う直線及び単純なカーブ(緩和曲線なし)をワンクリック生成します。
 
-# 想定しているワークフロー
+## TrainFollower(未提供)
+
+TODO
+
+## TrainRerailer(未提供)
+
+TODO
+
+# RBURワールドの製作ワークフローの一例
 
 1. レール(Rail_Script)prefabを作る(よく使うポイントについてはprefabを用意しています[booth](https://omega.booth.pm/items/7594003)) 
-1. レールをSceneに平面上に並べ、接続する(RailStapToolを活用)
+1. レールをSceneに平面上に並べ、接続する(RailStapTool、SimpleRailGeneratorを活用)
 1. RailCheckerでレール検証
-1. テスト車両の配置と試運転
+1. テスト車両の配置と試験走行
 1. レールのWaypoint.Yを編集する、RailSnapToolのスロープ機能など使って、高低差を付ける
-1. 走行試験
+1. 勾配区間の走行試験
 1. RBURのRailModelTiler/Batcherでレールのモデルを生成する
 1. RBURのRailModelLocatorで架線柱や橋脚などレール付随物を生成する
 
-TODO
+他、Terrainによる地面作成、背景オブジェクトの配置等…
 
 # RBUR固有のTips
 
