@@ -1,6 +1,7 @@
 <img src="https://github.com/omegamega/RBUR-RailTools/wiki/images/screenshot_railsnaptool.png" width="50%">
 
 各機能はデフォルトではオフになっています。各項目の"Enable"をオンにすることで、機能を有効にして使います。
+手っ取り早く操作例を見たい場合は[RBUR RailTools レイアウト作成デモ](https://www.youtube.com/watch?v=KwcvyYqS_Vc)を見るのも良いでしょう
 
 WaypointSnap,Visualizeなど、一部機能によっては常時オンでは使いにくいことがありますので、その場合は適時オンオフ切り替えて使ってください
 
