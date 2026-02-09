@@ -40,6 +40,12 @@ RailToolsは、
 
 * 直線/曲線といった基本形CinemachinePath付きRail_Scriptを生成する、SimpleRailGenerator
 
+## デモ動画
+
+RBUR RailToolsを使った線路編集/レイアウト作成の実例は以下の動画をどうぞ
+
+[![RBUR RailToolsレイアウト作成デモ](http://img.youtube.com/vi/KwcvyYqS_Vc/0.jpg)](http://youtube.com/watch?v=KwcvyYqS_Vc "RBUR RailToolsレイアウト作成デモ")
+
 # インストール
 
 unitypackageでインストール。Assets/OmegaExpDesign/RBUR RailTools以下に格納されます
