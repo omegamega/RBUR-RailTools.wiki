@@ -3,7 +3,7 @@
 
 RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)(以下RBUR)のための、VRCワールド作成補助ツール/UnityEditor拡張群です。RigidBodyUdonRailwayはfrou01さん開発です。
 
-現在機能的にはアルファ～ベータぐらいの状態です。試す場合は既存プロジェクトを避け、新規プロジェクトで試すことをおすすめします。ドキュメントは順次書き足す予定です
+現在機能的にベータぐらいの状態です。試す場合は既存プロジェクトを避け、新規プロジェクトで試すことをおすすめします。ドキュメントは順次書き足す予定です
 
 # 動作確認環境
 
@@ -11,9 +11,9 @@ RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway]
 * VRChat World SDK 3.8.2
   * VCC/ALCOMでインストール
 * RigidBodyUdonRailway r5.0
-  * b3.4とは排他。VCC/ALCOMでインストール
+  * b3.4とは排他、どちらか一つを入れてください。VCC/ALCOMでインストール
 * RigidBodyUdonRailway b3.4
-  * r5.0とは排他。[booth](https://booth.pm/ja/items/3727556)よりunitypackageでインストール
+  * r5.0とは排他、どちらか一つを入れてください。[booth](https://booth.pm/ja/items/3727556)よりunitypackageでインストール
 * FBX Exporter
   * PackageManager経由でインストール
 
@@ -29,8 +29,6 @@ RailToolsを導入する前に、素のRBURを触ってください。Rail_Scrip
 
 RBURはUnityのCinemachinePathコンポーネントを利用してレールを配置する設計になっています。CinemachinePathを持つRail_Script付きオブジェクト(以下レール)で、双方向リスト(prevとnext)を構成することで、線路を形成します。CinemachinePathはいくつかのWaypointで構成されるベジエ曲線として機能します。CinemachinePathについて詳しくはUnityの[CinemachineDollyマニュアル](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachineDolly.html)あたりを参照するとよいはずです、たぶん。
 
-CinemachinePathには、CinemachineSmoothPathとCinemachinePathの2つの選択肢があり、基本的にはどちらにも対応していますが、個人的には細かなTangent設定のできる[CinemachinePath](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachinePath.html)の利用を推奨しています。このツールでもWaypoint Adjustなどの一部ツールでTangent操作があり、SmoothPathを使用している場合はそれらの機能を利用できません。
-
 RailToolsは、
 
 * SnapToolによって(Cinemachineと)Rail_Script付きオブジェクトの移動、移動後のRail_Scriptのprev,next設定(=レールの接続作業)を半自動化
@@ -41,6 +39,9 @@ RailToolsは、
 加えて、その他、単発の作業を行うユーティリティツールを用意しています。以下のものがあります
 
 * 直線/曲線といった基本形CinemachinePath付きRail_Scriptを生成する、SimpleRailGenerator
+
+CinemachinePathには、CinemachineSmoothPathとCinemachinePathの2つの選択肢があり、RBUR本体、RailTools共にどちらにも対応していますが、個人的には細かなTangent設定のできる[CinemachinePath](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachinePath.html)の利用を推奨しています。このツールでもWaypoint Adjustなどの一部ツールでTangent操作があり、SmoothPathを使用している場合はそれらの機能を利用できませんのでご注意ください。
+SimpleRailGeneratorも同様の理由から(Smoothのつかない)CinemathinePathを生成します。
 
 ## デモ動画
 
