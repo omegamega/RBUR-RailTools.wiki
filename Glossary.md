@@ -13,10 +13,10 @@ RBURで使ったり使えそうな用語、略称をざっくりとまとめて�
 
 * Cinemachine(Unity)
   * Unityのコンポーネントの一つ。[Cinemachine](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/index.html)本来は映像製作、カメラワークのためのコンポーネント群。
-  * 特に[CinemachinePath](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachinePath.html)はカメラを乗せて走る台車(ドリー)の実現のためのコンポーネントだが、「ほぼそれは鉄道では？」ということに目を付けられで、線路引きコンポーネントとして使われている
+  * 特に[CinemachinePath](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine@2.6/manual/CinemachinePath.html)はカメラを乗せて走る台車([ドリー](https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%A1%E3%83%A9%E3%83%89%E3%83%AA%E3%83%BC))の実現のためのコンポーネントだが、「ほぼそれは鉄道では？」ということに目を付けられで、VRChatを始めUnityでは線路引きコンポーネントとして使われている例がちょくちょくある
 * GAC (コンポーネント)
   * frou01さんの開発した、[GrabAnimatorController](https://github.com/frou01/GrabAnimatorController)の略称。VPMで提供されている。
-  * VRChatのPickup機能を利用して、マスコン、ブレーキレバー、バルブ、連結器の解放レバー等、殆どの操作するUIの実装に使われている。
+  * VRChatのPickup機能を利用して、マスコン、ブレーキレバー、バルブ、連結器の解放レバー等、RBURの多く操作UIの実装に使われている。
 * Joint (Unity)
   * Unityが組み込みで持つ物理エンジンPhysXのコンポーネントの一つ。RigidBody同士をくっつけるバネのようなもの。
   * RBURでは、特に[ConfiguarableJoint](https://docs.unity3d.com/ja/2018.4/Manual/class-ConfigurableJoint.html)が多用され、車体と台車や動輪が接合されている。
@@ -24,12 +24,12 @@ RBURで使ったり使えそうな用語、略称をざっくりとまとめて�
   * frou01さんの開発した、[LUPickup](https://github.com/frou01/LUPickup)の略称。VPMで提供されている。
   * 移動する車内に追従するPickup(手に持てるもの)を作るコンポーネント。r5.0版8620形蒸気機関車のスコップ等で利用されている。
   * 車両側の車内領域を定めたCatchCollider(LUP_RC_CatcherCollider)と、手に持てるものLUPickUpBase、CatchColliderの管理LUP_RC_ColliderManagerから構成される。
-* PhysicalMaterial (Unity)
+* PhysicMaterial (Unity)
   * Unityが組み込みで持つ物理エンジンPhysXのコンポーネントの一つ。[PhysicMaterial](https://docs.unity3d.com/ja/2019.4/Manual/class-PhysicMaterial.html)。物理エンジンにおける、動/静止摩擦係数や反射率などのパラメータをまとめたもの
-  * RBUR r5系においては、動輪とブレーキのシミュレートで物理エンジンを使うことになったため、使う機会が出てきた
+  * RBUR r5系においては、動輪とブレーキのシミュレートでUnity物理エンジンを使うことになったため、使う機会が出てきた
 * RBUR (コンポーネント)
   * frou01さんの開発した[RigidBodyUdonRailway](https://booth.pm/ja/items/3727556)の略称。[Git](https://github.com/frou01/RBUR_Package_Git)はこちら。VPMで提供さてれいる。
-  * VRChatのスクリプト機能Udonと、Unityの物理エンジンやコンポーネントを組み合わせて、VRChat上で鉄道シミュレータを実現している。RBURパッケージには鉄道の中でも、特にレールと車両、車両に重要な動輪とブレーキ(制動子)、ブレーキ管、連結器と言った共通コンポーネント群が含まれている
+  * その名の通り、VRChatのスクリプト機能Udonと、Unityの物理エンジンやコンポーネントRigidbodyを組み合わせて、VRChat上で鉄道シミュレータを実現している。RBURパッケージには鉄道の中でも、特にレールと車両、車両に重要な動輪とブレーキ(制動子)、ブレーキ管、連結器と言った汎用コンポーネント群が含まれている
   * Udonとしてはレールを表すRail_Script、車両を表すTrain、それぞれの管理RailManager/TrainManager等を中核としている。他にもエディタ拡張としてレールモデル敷設ツールであるRailTiler/Batcherがあるなど様々なスクリプトから構成される
 * Reverser (鉄道)
   * リバーサー。リバー。逆転機。列車の進行方向を決める装置や操作レバーのこと。
