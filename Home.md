@@ -8,6 +8,7 @@ RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway]
 # 動作確認環境
 
 * Unity2022.3.22f1
+  * VRChat現行のUnityです
 * VRChat World SDK 3.8.2
   * VCC/ALCOMでインストール
 * RigidBodyUdonRailway r5.0
@@ -15,7 +16,7 @@ RBUR-RailTools は VRCで鉄道シミュレートをする[RigidBodyUdonRailway]
 * RigidBodyUdonRailway b3.4
   * r5.0とは排他、どちらか一つを入れてください。[booth](https://booth.pm/ja/items/3727556)よりunitypackageでインストール
 * FBX Exporter
-  * PackageManager経由でインストール
+  * RBURのために必要。PackageManager経由でインストール
 
 # コンセプト
 
